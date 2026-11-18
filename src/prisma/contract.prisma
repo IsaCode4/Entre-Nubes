@@ -119,3 +119,18 @@ model CatFirstUseTiming {
   label      String       @unique
   tobaccoUse TobaccoUse[]
 }
+
+enum UserRole {
+  @@type("pg/text@1")
+  admin = "admin"
+  user  = "user"
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         UserRole @default(user)
+  createdAt    DateTime @default(now())
+}

@@ -11,7 +11,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "contract:emit": "prisma contract emit",
-    "seed": "tsx src/scripts/csv_to_postgres.ts"
+    "seed": "tsx src/scripts/csv_to_postgres.ts",
+    "create-admin": "tsx src/scripts/create-admin.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

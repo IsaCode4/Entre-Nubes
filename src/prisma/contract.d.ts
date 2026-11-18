@@ -18,7 +18,7 @@ import type {
 } from '@prisma/orm-postgres/contract/types';
 
 export type StorageHash =
-  StorageHashBase<'1db3eec48a657547ec050718250b95c5e3f21c9bd5e5ce850f2fc2c7d04eb320'>;
+  StorageHashBase<'85d04644caedb684f16100723fd989edef044f508d4193fdf966f8a09f46d155'>;
 export type ExecutionHash = ExecutionHashBase<string>;
 export type ProfileHash =
   ProfileHashBase<'3916f444a8a17ad749191acf9e08dad97d1a327b88c2f1d45d12f240296aa8b2'>;
@@ -295,6 +295,14 @@ export type FieldOutputTypes = {
       readonly smokedLast12mId: CodecTypes['pg/int4@1']['output'] | null;
       readonly smokedLast30dId: CodecTypes['pg/int4@1']['output'] | null;
     };
+    readonly User: {
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly email: CodecTypes['pg/text@1']['output'];
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly passwordHash: CodecTypes['pg/text@1']['output'];
+      readonly role: 'admin' | 'user';
+    };
     readonly VapeUse: {
       readonly ageFirstUse: CodecTypes['pg/int2@1']['output'] | null;
       readonly everVapedId: CodecTypes['pg/int4@1']['output'];
@@ -367,6 +375,14 @@ export type FieldInputTypes = {
       readonly respondentId: CodecTypes['pg/int4@1']['input'];
       readonly smokedLast12mId: CodecTypes['pg/int4@1']['input'] | null;
       readonly smokedLast30dId: CodecTypes['pg/int4@1']['input'] | null;
+    };
+    readonly User: {
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly email: CodecTypes['pg/text@1']['input'];
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly passwordHash: CodecTypes['pg/text@1']['input'];
+      readonly role: 'admin' | 'user';
     };
     readonly VapeUse: {
       readonly ageFirstUse: CodecTypes['pg/int2@1']['input'] | null;
@@ -441,6 +457,14 @@ export type StorageColumnTypes = {
       readonly smokedLast12mId: CodecTypes['pg/int4@1']['output'] | null;
       readonly smokedLast30dId: CodecTypes['pg/int4@1']['output'] | null;
     };
+    readonly User: {
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+      readonly email: CodecTypes['pg/text@1']['output'];
+      readonly id: CodecTypes['pg/int4@1']['output'];
+      readonly name: CodecTypes['pg/text@1']['output'];
+      readonly passwordHash: CodecTypes['pg/text@1']['output'];
+      readonly role: 'admin' | 'user';
+    };
     readonly VapeUse: {
       readonly ageFirstUse: CodecTypes['pg/int2@1']['output'] | null;
       readonly everVapedId: CodecTypes['pg/int4@1']['output'];
@@ -513,6 +537,14 @@ export type StorageColumnInputTypes = {
       readonly respondentId: CodecTypes['pg/int4@1']['input'];
       readonly smokedLast12mId: CodecTypes['pg/int4@1']['input'] | null;
       readonly smokedLast30dId: CodecTypes['pg/int4@1']['input'] | null;
+    };
+    readonly User: {
+      readonly createdAt: CodecTypes['pg/timestamptz-temporal@1']['input'];
+      readonly email: CodecTypes['pg/text@1']['input'];
+      readonly id: CodecTypes['pg/int4@1']['input'];
+      readonly name: CodecTypes['pg/text@1']['input'];
+      readonly passwordHash: CodecTypes['pg/text@1']['input'];
+      readonly role: 'admin' | 'user';
     };
     readonly VapeUse: {
       readonly ageFirstUse: CodecTypes['pg/int2@1']['input'] | null;
@@ -640,6 +672,15 @@ export namespace Models {
     readonly [RelationKeys]?:
       'everSmoked' | 'firstUseTiming' | 'respondent' | 'smokedLast12m' | 'smokedLast30d';
   };
+  export type public_User = {
+    createdAt: CodecTypes['pg/timestamptz-temporal@1']['output'];
+    email: CodecTypes['pg/text@1']['output'];
+    id: CodecTypes['pg/int4@1']['output'];
+    name: CodecTypes['pg/text@1']['output'];
+    passwordHash: CodecTypes['pg/text@1']['output'];
+    role: 'admin' | 'user';
+    readonly [RelationKeys]?: never;
+  };
   export type public_VapeUse = {
     ageFirstUse: CodecTypes['pg/int2@1']['output'] | null;
     everVapedId: CodecTypes['pg/int4@1']['output'];
@@ -666,6 +707,7 @@ export declare const models: {
     Person: Models.public_Person;
     Respondent: Models.public_Respondent;
     TobaccoUse: Models.public_TobaccoUse;
+    User: Models.public_User;
     VapeUse: Models.public_VapeUse;
   };
 };
@@ -1303,6 +1345,59 @@ type ContractBase = Omit<
                 },
               ];
             };
+            readonly User: {
+              columns: {
+                readonly createdAt: {
+                  readonly dataType: 'pg/timestamptz';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                  readonly nullable: false;
+                  readonly default: { readonly kind: 'function'; readonly expression: 'now()' };
+                  readonly many: false;
+                };
+                readonly email: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly id: {
+                  readonly dataType: 'pg/int4';
+                  readonly codecId: 'pg/int4@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'function';
+                    readonly expression: 'autoincrement()';
+                  };
+                  readonly many: false;
+                };
+                readonly name: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly passwordHash: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly many: false;
+                };
+                readonly role: {
+                  readonly dataType: 'pg/text';
+                  readonly codecId: 'pg/text@1';
+                  readonly nullable: false;
+                  readonly default: {
+                    readonly kind: 'literal';
+                    readonly value: DefaultLiteralValue<'pg/text@1', 'user'>;
+                  };
+                  readonly many: false;
+                };
+              };
+              primaryKey: { readonly columns: readonly ['id'] };
+              uniques: readonly [{ readonly columns: readonly ['email'] }];
+              indexes: readonly [];
+              foreignKeys: readonly [];
+            };
             readonly VapeUse: {
               columns: {
                 readonly ageFirstUse: {
@@ -1396,6 +1491,12 @@ type ContractBase = Omit<
               ];
             };
           };
+          readonly valueSet: {
+            readonly UserRole: {
+              readonly kind: 'valueSet';
+              readonly values: readonly ['admin', 'user'];
+            };
+          };
         };
       };
     };
@@ -1435,6 +1536,7 @@ type ContractBase = Omit<
       readonly namespace: 'public' & NamespaceId;
       readonly model: 'TobaccoUse';
     };
+    readonly User: { readonly namespace: 'public' & NamespaceId; readonly model: 'User' };
     readonly VapeUse: { readonly namespace: 'public' & NamespaceId; readonly model: 'VapeUse' };
   };
   readonly domain: {
@@ -2093,6 +2195,50 @@ type ContractBase = Omit<
               };
             };
           };
+          readonly User: {
+            readonly fields: {
+              readonly createdAt: {
+                readonly nullable: false;
+                readonly type: {
+                  readonly kind: 'scalar';
+                  readonly codecId: 'pg/timestamptz-temporal@1';
+                };
+              };
+              readonly email: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly id: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/int4@1' };
+              };
+              readonly name: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly passwordHash: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+              readonly role: {
+                readonly nullable: false;
+                readonly type: { readonly kind: 'scalar'; readonly codecId: 'pg/text@1' };
+              };
+            };
+            readonly relations: Record<string, never>;
+            readonly storage: {
+              readonly table: 'User';
+              readonly namespaceId: 'public';
+              readonly fields: {
+                readonly createdAt: { readonly column: 'createdAt' };
+                readonly email: { readonly column: 'email' };
+                readonly id: { readonly column: 'id' };
+                readonly name: { readonly column: 'name' };
+                readonly passwordHash: { readonly column: 'passwordHash' };
+                readonly role: { readonly column: 'role' };
+              };
+            };
+          };
           readonly VapeUse: {
             readonly fields: {
               readonly ageFirstUse: {
@@ -2166,6 +2312,21 @@ type ContractBase = Omit<
               };
             };
           };
+        };
+        readonly enum: {
+          readonly UserRole: {
+            readonly codecId: 'pg/text@1';
+            readonly members: readonly [
+              { readonly name: 'admin'; readonly value: 'admin' },
+              { readonly name: 'user'; readonly value: 'user' },
+            ];
+          };
+        };
+        readonly enumMemberTypes?: {
+          readonly UserRole: readonly [
+            { readonly name: 'admin'; readonly value: 'admin' },
+            { readonly name: 'user'; readonly value: 'user' },
+          ];
         };
       };
     };

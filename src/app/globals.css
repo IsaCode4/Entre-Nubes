@@ -1,21 +1,51 @@
-@import "tailwindcss";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
+/* ==========================================================================
+   globals.css - Estilos globales y paleta de colores de "Entre Nubes"
 
+   Aquí están centralizados los colores del sitio. Cambiar un valor en este
+   archivo actualiza toda la página y los gráficos a la vez.
+
+   Estructura del archivo:
+     1. Importaciones (Tailwind y librerías de estilos)
+     2. @theme      -> conecta las variables con las clases de Tailwind
+     3. :root       -> paleta del MODO CLARO
+     4. .dark       -> paleta del MODO OSCURO
+     5. Base        -> estilos generales del body
+     6. Animación   -> movimiento suave ("drift") de elementos decorativos
+   ========================================================================== */
+
+/* ---------- 1. IMPORTACIONES ---------- */
+@import "tailwindcss"; /* Framework de utilidades CSS */
+@import "tw-animate-css"; /* Animaciones predefinidas para Tailwind */
+@import "shadcn/tailwind.css"; /* Estilos base de los componentes shadcn/ui */
+
+/* Define que el modo oscuro se activa cuando un elemento padre tiene la clase "dark" */
 @custom-variant dark (&:is(.dark *));
 
+/* ---------- 2. TEMA DE TAILWIND ----------
+   Cada línea convierte una variable CSS (ej. --brand-navy) en una clase de
+   Tailwind (ej. bg-brand-navy, text-brand-peach). Así los componentes usan
+   los colores por nombre y no por código hexadecimal. */
 @theme inline {
+  /* Colores generales de la página */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
+  /* Tipografías */
   --font-sans: var(--font-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-display);
+
+  /* Colores de marca */
   --color-brand-navy: var(--brand-navy);
   --color-brand-navy-deep: var(--brand-navy-deep);
   --color-brand-peach: var(--brand-peach);
   --color-brand-peach-soft: var(--brand-peach-soft);
+
+  /* Animaciones decorativas (definidas al final del archivo) */
   --animate-drift: drift 24s ease-in-out infinite;
   --animate-drift-slow: drift 32s ease-in-out infinite;
+
+  /* Barra lateral (sidebar) */
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -24,15 +54,21 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+
+  /* Colores de los GRÁFICOS (serie 1 a 5) */
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+
+  /* Bordes, campos de texto y anillo de foco */
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+
+  /* Colores de componentes (botones, tarjetas, menús, etc.) */
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -45,6 +81,8 @@
   --color-popover: var(--popover);
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
+  /* Radios de las esquinas, calculados a partir de --radius */
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -54,36 +92,63 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* ---------- 3. MODO CLARO ----------
+   Valores por defecto. Para cambiar la identidad visual del sitio,
+   modifica los códigos hexadecimales de esta sección. */
 :root {
-  --brand-navy: #1e3a5f;
-  --brand-navy-deep: #142a47;
-  --brand-peach: #e8b4a0;
-  --brand-peach-soft: #f8e6de;
+  /* Colores de marca: la base de toda la paleta */
+  --brand-navy: #1e3a5f; /* Azul oscuro principal */
+  --brand-navy-deep: #142a47; /* Azul más profundo, para fondos oscuros */
+  --brand-peach: #e8b4a0; /* Durazno, color de acento */
+  --brand-peach-soft: #f8e6de; /* Durazno suave, para fondos claros */
 
-  --background: #faf7f5;
-  --foreground: #13253d;
+  /* Fondo y texto general */
+  --background: #faf7f5; /* Fondo de la página */
+  --foreground: #13253d; /* Color del texto */
+
+  /* Tarjetas y ventanas emergentes */
   --card: #ffffff;
   --card-foreground: #13253d;
   --popover: #ffffff;
   --popover-foreground: #13253d;
+
+  /* Color principal (botones y elementos destacados) */
   --primary: var(--brand-navy);
-  --primary-foreground: #ffffff;
+  --primary-foreground: #ffffff; /* Texto sobre el color principal */
+
+  /* Color secundario */
   --secondary: var(--brand-peach-soft);
   --secondary-foreground: var(--brand-navy);
+
+  /* Zonas apagadas o de menor importancia */
   --muted: #eef2f6;
-  --muted-foreground: #5b6b80;
+  --muted-foreground: #5b6b80; /* Texto secundario, como subtítulos */
+
+  /* Acento */
   --accent: var(--brand-peach);
   --accent-foreground: var(--brand-navy);
+
+  /* Rojo para errores o acciones peligrosas */
   --destructive: oklch(0.577 0.245 27.325);
+
+  /* Bordes y campos de formulario */
   --border: #e5e2df;
   --input: #e5e2df;
-  --ring: var(--brand-navy);
+  --ring: var(--brand-navy); /* Contorno al enfocar un elemento */
+
+  /* PALETA DE LOS GRÁFICOS
+     chart-1 y chart-2 son las dos series del gráfico de barras
+     (tabaco y vapeo). Los demás se usan cuando hay más categorías. */
   --chart-1: var(--brand-navy);
   --chart-2: var(--brand-peach);
   --chart-3: #4f7cac;
   --chart-4: #c98a72;
   --chart-5: #a9bdd6;
+
+  /* Redondeo base de las esquinas (0.875rem = 14 px aprox.) */
   --radius: 0.875rem;
+
+  /* Barra lateral */
   --sidebar: var(--brand-navy);
   --sidebar-foreground: #e9eef5;
   --sidebar-primary: var(--brand-peach);
@@ -94,6 +159,9 @@
   --sidebar-ring: var(--brand-peach);
 }
 
+/* ---------- 4. MODO OSCURO ----------
+   Se aplica cuando el sitio tiene la clase "dark". Redefine las mismas
+   variables con tonos oscuros para que se lea bien con poca luz. */
 .dark {
   --background: #0d1b2e;
   --foreground: #e9eef5;
@@ -113,11 +181,15 @@
   --border: rgb(255 255 255 / 10%);
   --input: rgb(255 255 255 / 15%);
   --ring: var(--brand-peach);
+
+  /* Gráficos: chart-1 se aclara para que contraste con el fondo oscuro */
   --chart-1: #7fa3cf;
   --chart-2: var(--brand-peach);
   --chart-3: #4f7cac;
   --chart-4: #c98a72;
   --chart-5: #a9bdd6;
+
+  /* Barra lateral en modo oscuro */
   --sidebar: #0a1626;
   --sidebar-foreground: #e9eef5;
   --sidebar-primary: var(--brand-peach);
@@ -128,18 +200,26 @@
   --sidebar-ring: var(--brand-peach);
 }
 
+/* ---------- 5. ESTILOS BASE ----------
+   Reglas que se aplican a toda la página. */
 @layer base {
+  /* Todos los elementos usan el color de borde del tema */
   * {
     @apply border-border outline-ring/50;
   }
+  /* Fondo y color de texto generales */
   body {
     @apply bg-background text-foreground;
   }
+  /* Tipografía por defecto */
   html {
     @apply font-sans;
   }
 }
 
+/* ---------- 6. ANIMACIÓN ----------
+   "drift": desplaza suavemente un elemento 14 px a la derecha y lo regresa.
+   Se usa en los fondos decorativos de la portada. */
 @keyframes drift {
   0%,
   100% {
@@ -150,6 +230,8 @@
   }
 }
 
+/* Accesibilidad: si el usuario desactivó las animaciones en su sistema,
+   se apagan también aquí. */
 @media (prefers-reduced-motion: reduce) {
   .animate-drift,
   .animate-drift-slow {

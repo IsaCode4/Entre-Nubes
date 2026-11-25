@@ -77,3 +77,11 @@ export const surveyResponseInputSchema = z.object({
   tobaccoUse: tobaccoUseCreateSchema,
   vapeUse: vapeUseCreateSchema,
 });
+
+//Esquema de validación
+export const catActivityUpdateSchema = nonEmpty(
+  z.object({
+    label: z.string().trim().min(1).max(200),
+  }),
+);
+

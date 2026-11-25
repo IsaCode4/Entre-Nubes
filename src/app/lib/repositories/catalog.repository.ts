@@ -1,5 +1,6 @@
 import type { CodecField } from "@prisma/orm-postgres/orm-client";
-import type { Contract } from "@/prisma/contract.d";
+import type { Scalars } from "@prisma/orm-postgres/family-contract/types";
+import type { Contract, Models } from "@/prisma/contract.d";
 import { db } from "@/prisma/db";
 
 type CodeField = CodecField<Contract, "pg/int2@1">;
@@ -15,10 +16,33 @@ export const catAnswerRepository = {
   findByCode: (code: number) => db.orm.public.CatAnswer.where(byCode(code)).first(),
 };
 
+//Modificar el repositorio de actividades
+
+type CatActivity = Scalars<Models.public_CatActivity>;
+type CatActivityUpdateInput = Partial<Omit<CatActivity, "id">>;
+
 export const catActivityRepository = {
-  findAll: () => db.orm.public.CatActivity.all(),
-  findByCode: (code: number) => db.orm.public.CatActivity.where(byCode(code)).first(),
+  findAll: () =>
+    db.orm.public.CatActivity.orderBy((activity) => activity.id.asc()).all(),
+
+  findByCode: (code: number) =>
+    db.orm.public.CatActivity.where(byCode(code)).first(),
+
+  findOne: (id: number) =>
+    db.orm.public.CatActivity.first({ id }),
+
+  async update(
+    id: number,
+    data: CatActivityUpdateInput,
+  ): Promise<CatActivity | null> {
+    return db.orm.public.CatActivity.where({ id }).update(data);
+  },
+
+  async delete(id: number): Promise<void> {
+    await db.orm.public.CatActivity.where({ id }).delete();
+  },
 };
+
 
 export const catHealthStatusRepository = {
   findAll: () => db.orm.public.CatHealthStatus.all(),

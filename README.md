@@ -133,59 +133,74 @@ Antes de empezar, asegúrate de tener instalado en tu máquina:
 ## Paso a paso para correr el proyecto desde GitHub
 
 ### 1. Clonar el repositorio
+
 ```bash
-git clone https://github.com/IsaCode4/Entre-Nubes
+git clone [https://github.com/IsaCode4/Entre-Nubes.git](https://github.com/IsaCode4/Entre-Nubes.git)
 cd Entre-Nubes
-2. Instalar dependencias
-Bash
+```
+
+### 2. Instalar dependencias
+
+```bash
 pnpm install
-3. Configurar variables de entorno
-Crea un archivo .env en la raíz del proyecto (puedes guiarte con el ejemplo si existe o configurar las variables de base de datos, autenticación JWT y entorno que use el proyecto):
+```
 
-Bash
-# Ejemplo — revisa los nombres exactos de variables en tu proyecto
-DATABASE_URL="postgresql://<USUARIO>:<PASSWORD>@localhost:5432/<NOMBRE_BD>?schema=public"
-Nota: Asegúrate de que las credenciales de DATABASE_URL coincidan con las configuradas en docker-compose.yaml.
+### 3. Configurar variables de entorno
 
-4. Levantar PostgreSQL con Docker
+Crea un archivo `.env` en la raíz del proyecto (puedes guiarte con `.env.example`):
+
+```env
+POSTGRES_USER=pg_user
+POSTGRES_PASSWORD=pg_password
+POSTGRES_DB=entre-nubes
+
+DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${POSTGRES_DB}
+JWT_SECRET_KEY=jwt-secret-key
+```
+
+> **Nota:** Asegúrate de que las credenciales de `.env` coincidan con las configuradas en `docker-compose.yaml`.
+
+### 4. Levantar PostgreSQL con Docker
+
 Asegúrate de tener Docker Desktop abierto y ejecuta:
 
-Bash
+```bash
 docker compose up -d
-5. Aplicar migraciones de base de datos (Prisma)
-Ejecuta las migraciones ubicadas en migrations/ y genera el cliente de Prisma:
+```
 
-Bash
+### 5. Aplicar migraciones de base de datos (Prisma)
+
+Ejecuta las migraciones ubicadas en `migrations/` y emite el contrato de Prisma:
+
+```bash
 pnpm prisma migrate deploy
-# o en entorno de desarrollo:
-# pnpm prisma migrate dev
-6. Cargar datos iniciales y crear usuario administrador
-Según el flujo del proyecto:
+pnpm contract:emit
+```
 
-Ejecuta el script o comando configurado en package.json para cargar el dataset (dataset/) a PostgreSQL.
+### 6. Cargar datos iniciales y crear usuario administrador
 
-Crea la cuenta inicial de administrador si aplica:
+Carga el dataset (`dataset/`) a PostgreSQL y crea la cuenta inicial de administrador:
 
-Bash
+```bash
+pnpm seed
 pnpm create-admin
-(Revisa en package.json los nombres exactos de los scripts de seed/carga de CSV y creación de admin).
+```
 
-7. Iniciar la aplicación
-Bash
+### 7. Iniciar la aplicación
+
+```bash
 pnpm dev
-Luego abre en tu navegador la dirección que indique la terminal (por lo general http://localhost:3000).
+```
 
-Estructura general del proyecto
-src/: código fuente de la aplicación (interfaz, rutas API, servicios, repositorios y validaciones).
+Luego abre en tu navegador la dirección que indique la terminal (por lo general `http://localhost:3000`).
 
-migrations/: migraciones de base de datos de Prisma.
+---
 
-dataset/: archivos de datos de la encuesta.
+## Estructura general del proyecto
 
-docs/: documentación del proyecto.
-
-docker-compose.yaml: configuración de servicios en Docker.
-
-prisma.config.ts: configuración de Prisma.
-
-
+* `src/`: código fuente de la aplicación (interfaz, rutas API, servicios, repositorios y validaciones).
+* `migrations/`: migraciones de base de datos de Prisma.
+* `dataset/`: archivos de datos de la encuesta.
+* `docs/`: documentación del proyecto.
+* `docker-compose.yaml`: configuración de servicios en Docker.
+* `prisma.config.ts`: configuración de Prisma.

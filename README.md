@@ -124,9 +124,15 @@ Plataforma web para consultar y visualizar datos de salud pública en Colombia (
 Antes de empezar, asegúrate de tener instalado en tu máquina:
 
 1. **Git:** para clonar el repositorio desde GitHub.
-2. **Node.js** (versión LTS recomendada, compatible con Next.js 16) y **pnpm** (`npm install -g pnpm`).
-3. **Docker Desktop** (incluye Docker Engine y Docker Compose) para levantar la base de datos PostgreSQL.
-4. *(Opcional en Windows)* **WSL2** si deseas trabajar en un entorno Linux dentro de Windows.
+2. **Node.js** (versión LTS recomendada, compatible con Next.js 16).
+3. **pnpm:** gestor de paquetes de Node.js. Una vez instalado Node.js, instálalo globalmente desde la terminal con:
+   ```bash
+   npm install -g pnpm
+   ```
+4. **Docker Desktop** (incluye Docker Engine y Docker Compose) para levantar la base de datos PostgreSQL.
+5. *(Opcional en Windows)* **WSL2** si deseas trabajar en un entorno Linux dentro de Windows (requerido por Docker Desktop en Windows).
+
+> **Nota sobre entornos aislados:** Al ser un proyecto en **Node.js / TypeScript** (y no Python), no requiere crear un `venv`. El aislamiento de dependencias se gestiona automáticamente al instalar los paquetes en la carpeta local `node_modules/`.
 
 ---
 
@@ -141,13 +147,26 @@ cd Entre-Nubes
 
 ### 2. Instalar dependencias
 
+Descarga e instala todas las dependencias del proyecto en la carpeta aislada `node_modules/`:
+
 ```bash
 pnpm install
 ```
 
 ### 3. Configurar variables de entorno
 
-Crea un archivo `.env` en la raíz del proyecto (puedes guiarte con `.env.example`):
+Crea el archivo `.env` en la raíz del proyecto copiando la plantilla `.env.example`:
+
+* **En Linux / macOS / Git Bash:**
+  ```bash
+  cp .env.example .env
+  ```
+* **En Windows (PowerShell):**
+  ```powershell
+  Copy-Item .env.example .env
+  ```
+
+Verifica que el archivo `.env` contenga las siguientes variables (coinciden con la configuración de `docker-compose.yaml`):
 
 ```env
 POSTGRES_USER=pg_user
@@ -158,15 +177,15 @@ DATABASE_URL=postgres://${POSTGRES_USER}:${POSTGRES_PASSWORD}@localhost:5432/${P
 JWT_SECRET_KEY=jwt-secret-key
 ```
 
-> **Nota:** Asegúrate de que las credenciales de `.env` coincidan con las configuradas en `docker-compose.yaml`.
-
 ### 4. Levantar PostgreSQL con Docker
 
-Asegúrate de tener Docker Desktop abierto y ejecuta:
+Asegúrate de tener **Docker Desktop** abierto y ejecutándose en segundo plano, luego levanta el contenedor de PostgreSQL:
 
 ```bash
 docker compose up -d
 ```
+
+*(Opcional) Puedes verificar que el contenedor de la base de datos esté activo con `docker compose ps`.*
 
 ### 5. Aplicar migraciones de base de datos (Prisma)
 
@@ -179,7 +198,7 @@ pnpm contract:emit
 
 ### 6. Cargar datos iniciales y crear usuario administrador
 
-Carga el dataset (`dataset/`) a PostgreSQL y crea la cuenta inicial de administrador:
+Carga el dataset de la encuesta (`dataset/`) a PostgreSQL y crea la cuenta inicial de administrador:
 
 ```bash
 pnpm seed
@@ -192,7 +211,7 @@ pnpm create-admin
 pnpm dev
 ```
 
-Luego abre en tu navegador la dirección que indique la terminal (por lo general `http://localhost:3000`).
+Luego abre en tu navegador la dirección que indique la terminal (`http://localhost:3000`).
 
 ---
 

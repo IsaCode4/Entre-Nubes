@@ -189,7 +189,3 @@ docker-compose.yaml: configuración de servicios en Docker.
 prisma.config.ts: configuración de Prisma.
 
 
----
-
-### Cómo dejarlo 100% exacto
-Como en la imagen no se alcanzan a leer los scripts dentro de `package.json` ni las variables de `.env` o `docker-compose.yaml`, **puedes pegar aquí el contenido de `package.json` y `docker-compose.yaml`** (ocultando contraseñas o secretos reales) y te dejo el `README.md` listo con los comandos y variables exactos. ¿Quieres que lo afinemos con esos archivos?

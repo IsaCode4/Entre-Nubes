@@ -134,7 +134,7 @@ Antes de empezar, asegúrate de tener instalado en tu máquina:
 
 ### 1. Clonar el repositorio
 ```bash
-git clone <URL_DEL_REPOSITORIO_EN_GITHUB>
+git clone https://github.com/IsaCode4/Entre-Nubes
 cd Entre-Nubes
 2. Instalar dependencias
 Bash

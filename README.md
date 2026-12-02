@@ -166,10 +166,10 @@ Crea el archivo `.env` en la raíz del proyecto copiando la plantilla `.env.exam
   Copy-Item .env.example .env
   ```
 
-Verifica que el archivo `.env` contenga las siguientes variables (coinciden con la configuración de `docker-compose.yaml`):
+Asegúrate de que `POSTGRES_USER` **no** empiece por `pg_` (PostgreSQL rechaza nombres con ese prefijo). Tu archivo `.env` debe quedar así:
 
 ```env
-POSTGRES_USER=pg_user
+POSTGRES_USER=admin
 POSTGRES_PASSWORD=pg_password
 POSTGRES_DB=entre-nubes
 
@@ -189,20 +189,20 @@ docker compose up -d
 
 ### 5. Aplicar migraciones de base de datos (Prisma)
 
-Ejecuta las migraciones ubicadas en `migrations/` y emite el contrato de Prisma:
+Emite el contrato de Prisma y aplica las migraciones ubicadas en `migrations/`:
 
 ```bash
-pnpm prisma migrate deploy
 pnpm contract:emit
+pnpm prisma db migrate
 ```
 
 ### 6. Cargar datos iniciales y crear usuario administrador
 
-Carga el dataset de la encuesta (`dataset/`) a PostgreSQL y crea la cuenta inicial de administrador:
+Carga el dataset de la encuesta (`dataset/`) a PostgreSQL y crea la cuenta inicial de administrador indicando su correo y nombre:
 
 ```bash
 pnpm seed
-pnpm create-admin
+pnpm create-admin admin@entrenubes.com "Administrador"
 ```
 
 ### 7. Iniciar la aplicación
